@@ -72,13 +72,7 @@
 
     /* ---- Card grid ---- */
     .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-    .dir-preview-banner { display: flex; align-items: center; gap: 0.9rem; background: linear-gradient(135deg, #E8724F, #C0562F); color: #fff; border-radius: 12px; padding: 1rem 1.3rem; margin-bottom: 1.75rem; box-shadow: 0 10px 26px -10px rgba(232,114,79,0.7); }
-    .dir-preview-banner svg { flex-shrink: 0; }
-    .dir-preview-banner p { margin: 0; font-size: 1rem; line-height: 1.45; }
-    .dir-preview-banner strong { font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
     .dir-grid-wrap { position: relative; }
-    .dir-watermark { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
-    .dir-watermark-word { font-family: 'Playfair Display', serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; font-size: clamp(4rem, 15vw, 12rem); color: rgba(75,46,78,0.13); transform: rotate(-24deg); white-space: nowrap; }
     .dir-card {
       background: #fff; border: 1px solid #efe6da; border-radius: 1rem;
       padding: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem;
@@ -221,7 +215,7 @@
     .dir-modal.open { display: flex; }
     .dir-modal-card { background: #fff; border-radius: 18px; max-width: 540px; width: 100%; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,0.7); position: relative; max-height: 90vh; overflow-y: auto; }
     .dir-modal-media { position: relative; height: 240px; background: url('images/madras.webp') center/220px; display: flex; align-items: center; justify-content: center; }
-    .dir-modal-media img { max-width: 78%; max-height: 82%; object-fit: contain; border-radius: 10px; box-shadow: 0 12px 30px -12px rgba(0,0,0,0.5); }
+    .dir-modal-media img { width: 78%; height: 82%; object-fit: contain; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.35)); }
     .dir-modal-media .dir-monogram { font-size: 3.4rem; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
     .dir-modal-body { padding: 1.6rem 1.8rem 2rem; }
     .dir-modal-body h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; margin: 0 0 0.5rem; color: var(--text-dark); }
@@ -301,13 +295,6 @@
 
     <!-- Section 1: Browse listings -->
     <section class="directory-section">
-      <div class="dir-preview-banner" role="note">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
-        <p>
-          <span class="lang-en"><strong>Preview ·</strong> The Noula Directory launch is upcoming. These are for example purposes only.</span>
-          <span class="lang-fr"><strong>Aperçu ·</strong> L'annuaire Noula sera lancé prochainement. Ces fiches sont des exemples.</span>
-        </p>
-      </div>
       <h2>
         <span class="lang-en">Browse listings</span>
         <span class="lang-fr">Parcourir l'annuaire</span>
@@ -342,7 +329,6 @@
       </p>
 
       <div class="dir-grid-wrap">
-        <div class="dir-watermark" aria-hidden="true"><div class="dir-watermark-word"><span class="lang-en">PREVIEW</span><span class="lang-fr">APERÇU</span></div></div>
         <div class="dir-grid" id="dir-results" aria-live="polite"></div>
       </div>
       <p class="dir-status" id="dir-status"></p>
@@ -657,7 +643,7 @@
         const m = ensureModal();
         const key = catKey(l.category);
         const media = l.logo
-          ? '<img src="' + esc(l.logo) + '" alt="' + esc(l.name) + '" loading="lazy" data-ini="' + esc(initials(l.name)) + '" onerror="var p=this.parentNode;p.classList.add(\'placeholder\');this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dir-monogram\',textContent:this.dataset.ini}));">'
+          ? '<img src="' + esc(l.logo) + '" alt="' + esc(l.name) + '" data-ini="' + esc(initials(l.name)) + '" onerror="var p=this.parentNode;p.classList.add(\'placeholder\');this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dir-monogram\',textContent:this.dataset.ini}));">'
           : '<span class="dir-monogram">' + esc(initials(l.name)) + '</span>';
         const logoBg = l.logoBg || (/zouk\s*love/i.test(l.name || '') ? '#141018' : '');
         const links = [];
