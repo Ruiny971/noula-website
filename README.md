@@ -1,19 +1,8 @@
-# Noula website changes · 15 Nov 2026 15:45
+# Noula website changes · 2026-11-20
 
-Complete update: everything not yet on main. Supersedes noula-changes-2026-11-15-1531.
+- lyrics.html · new · Chanté Nwèl lyrics page for phones (noula.org.uk/lyrics), all 15 songs, song list with jump links, "↑ All songs" after each song, dark background, EN/FR switch. Not linked from the main menu. The projector slides and printed booklets have a QR code pointing to this URL.
+- day.html · updated · new "Chanté Nwèl lyrics · Les paroles du Chanté Nwèl" button (before "Follow @noula_charity"), and survey button changed to "2 minutes" (EN and FR) as decided on 16 Nov.
 
-## Files
-- day.html · new. Noula Day hub page for the QR code at the Noula stall and the guest tablet on 28 Nov. Six buttons: survey (Airtable), newsletter (Mailchimp), Directory, Volunteer, Donate (Stripe), Instagram. EN/FR switch, noindex, not linked from the main menu. Lives at noula.org.uk/day.html.
-- directory.html · replaces existing. Removed the PREVIEW watermark and preview banner (directory is live). Fixed logo sizing in the business detail popup.
-
-## Images
-- images/artists/dymenss.webp · replaces existing. New DJ Dymenss photo for the line-up (same filename, overwrites cleanly).
-- day.html uses logo-256.jpg and images/madras.webp, both already on main (not included).
-
-## Do not touch
-team.html, netlify/functions/team-ask.js and netlify/functions/_team-knowledge.js are not in this ZIP. Leave them as they are.
-
-## Queue
-- Directory "remove PREVIEW watermark" → Recently done.
-- Noula Day hub page (day.html) → Recently done.
-- DJ Dymenss website photo → Recently done.
+Images: none new. Uses existing images/madras.webp and logo-256.jpg.
+Check after deploy: open noula.org.uk/lyrics on a phone and scan the QR on the slides.
+Do not touch team.html or the team functions.
