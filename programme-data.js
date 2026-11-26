@@ -40,7 +40,9 @@ window.noulaBookHTML = function(d, L){
   var price = d.price === 'free' ? (fr ? 'gratuit' : 'free') : d.price ? (fr ? d.price.replace('£', '') + ' £' : d.price) : '';
   var label = (fr ? 'Réserver' : 'Book') + (price ? ' · ' + price : '');
   return '<div style="margin:0 0 0.9rem;"><a href="https://nouladay2026.eventbrite.co.uk/?aff=NoulaWebsite" target="_blank" rel="noopener" style="display:inline-block;background:var(--coral);color:#fff;padding:0.5rem 1.1rem;border-radius:999px;font-weight:700;font-size:0.9rem;text-decoration:none;">' + label + ' →</a>'
-    + '<span style="display:block;margin-top:0.35rem;font-size:0.8rem;font-weight:600;color:var(--text-light,#6b5a6d);">' + (fr ? 'Places limitées' : 'Limited places') + '</span></div>';
+    + '<span style="display:block;margin-top:0.35rem;font-size:0.8rem;font-weight:600;color:var(--text-light,#6b5a6d);">' + (fr ? 'Places limitées' : 'Limited places') + '</span>'
+    + (d.onDay ? '<span style="display:block;margin-top:0.2rem;font-size:0.8rem;font-weight:600;color:var(--text-light,#6b5a6d);">' + (fr ? '5 £ sur place, au stand Noula' : '£5 on the day at the Noula stall') + '</span>' : '')
+    + '</div>';
 };
 window.noulaTimeLabel = function(d, L){
   if (window.NOULA_SHOW_TIMES) return d.start === '0000' ? (L === 'fr' ? 'Toute la journée' : 'All day') : d.time;
@@ -56,7 +58,7 @@ window.NOULA_PROGRAMME = [
     fr:{t:'Callmeludo', at:'Callmeludo · stand-up', d:"L'humoriste martiniquais de <em>On fait comme on a dit</em> (capté à La Cigale) pose son stand-up à Londres le temps d'une soirée. <a href='https://www.instagram.com/callmeludo' target='_blank' rel='noopener' onclick='event.stopPropagation()'>Instagram @callmeludo →</a>"} },
 
   // ---------- All-day / untimed (grid only) ----------
-  { id:'kitchen', time:'All day', start:'0000', room:'cour', cat:'Food', addon:'preorder', madrasBg:true, inAgenda:false, inGrid:true, people:[{n:'Noula kitchen',img:'images/illustrations/caribbean-catering.webp',illo:true}],
+  { id:'kitchen', time:'All day', start:'0000', room:'cour', cat:'Food', madrasBg:true, inAgenda:false, inGrid:true, people:[{n:'Noula kitchen',img:'images/illustrations/caribbean-catering.webp',illo:true}],
     menu:[
       { id:'degustation-creole', img:'images/menu/degustation-creole.webp',
         en:{n:'La Dégustation Créole', d:'A festive tasting plate · jambon de Noël, accras de morue, pain au beurre with chocolat de communion (spiced hot chocolate), and a scoop of sorbet. Non-meat / non-pork eaters get extra accras instead of jambon.'},
@@ -75,10 +77,13 @@ window.NOULA_PROGRAMME = [
         fr:{n:'Poulet grillé, sauce chien', d:"Poulet grillé avec sauce chien (sauce persil-oignon-piment antillaise), riz et pois d'angole."} },
       { id:'fish', img:'images/menu/fish.webp',
         en:{n:'Fish', d:"Braised whole Caribbean fish (poisson rôti braisé) with rice, pois d'angole and sauce chien on the side."},
-        fr:{n:'Fish', d:"Poisson caribéen rôti braisé avec riz, pois d'angole et sauce chien à part."} }
+        fr:{n:'Fish', d:"Poisson caribéen rôti braisé avec riz, pois d'angole et sauce chien à part."} },
+      { id:'chocolat-renee',
+        en:{n:'Chocolat Renée (20 cl cup)', d:'£4 · with pain au beurre £6'},
+        fr:{n:'Chocolat Renée (tasse 20 cl)', d:'4 £ · avec pain au beurre 6 £'} }
     ],
-    en:{t:'Noula kitchen · French Caribbean catering', d:'Traditional French Caribbean dishes served through the day. <a href="noula-day.html#ndMenuSection" onclick="event.stopPropagation()">See the menu and pre-order your dishes →</a>'},
-    fr:{t:'Cuisine Noula · traiteur antillais', d:"Des plats antillais traditionnels servis toute la journée. <a href='noula-day.html#ndMenuSection' onclick='event.stopPropagation()'>Voir le menu et précommander vos plats →</a>"} },
+    en:{t:'Noula kitchen · French Caribbean catering', d:'Traditional French Caribbean dishes served through the day. Pay at the Noula stall on the day (card or cash), then collect at the food counter. Pre-ordered? Just give your name at the counter. <a href="noula-day.html#ndMenuSection" onclick="event.stopPropagation()">See the menu →</a>'},
+    fr:{t:'Cuisine Noula · traiteur antillais', d:"Des plats antillais traditionnels servis toute la journée. Payez au stand Noula le jour même (carte ou espèces), puis récupérez au comptoir. Vous avez précommandé ? Donnez simplement votre nom au comptoir. <a href='noula-day.html#ndMenuSection' onclick='event.stopPropagation()'>Voir le menu →</a>"} },
   { id:'market', time:'All day', start:'0000', room:'cour', cat:'Market', inAgenda:false, inGrid:true, people:[{n:'Noula team',img:'images/illustrations/makers-market.webp'}],
     en:{t:"French Caribbean makers' market", d:'A marketplace of French Caribbean makers, crafts, food and community stalls, open right through the day.'},
     fr:{t:'Marché des créateurs antillais', d:"Un marché de créateurs antillais, artisanat, cuisine et stands communautaires, ouvert toute la journée."} },
@@ -95,9 +100,9 @@ window.NOULA_PROGRAMME = [
     en:{t:'Welcome to Noula Day', d:'A short welcome from the Noula team to open the day.'},
     fr:{t:'Bienvenue à Noula Day', d:"Un court mot d'accueil de l'équipe Noula pour ouvrir la journée."} },
 
-  { id:'kompa', time:'14h30-15h15', start:'1430', room:'bal', cat:'Workshop', tag:'Dance', addon:'book', price:'£3', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Zouk Love London',img:'images/zouklove-card.webp',illo:true}],
-    en:{t:'Konpa class by Zouk Love London', d:"An introduction to Konpa with Zouk Love London. This 45-minute class welcomes all levels, including complete beginners. If it's your first time, come along! It's the perfect introduction. Limited places."},
-    fr:{t:'Cours de konpa par Zouk Love London', d:"Une initiation au konpa avec Zouk Love London. Ce cours de 45 minutes est ouvert à tous les niveaux, même aux grands débutants. C'est votre première fois ? Venez, c'est l'occasion idéale pour commencer. Places limitées."} },
+  { id:'kompa', onDay:true, time:'14h30-15h15', start:'1430', room:'bal', cat:'Workshop', tag:'Dance', addon:'book', price:'£3', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Zouk Love London',img:'images/zouklove-card.webp',illo:true}],
+    en:{t:'Konpa class with Clarence (Konpa Klub) · Zouk Love London', d:"An introduction to Konpa with Zouk Love London. This 45-minute class welcomes all levels, including complete beginners. If it's your first time, come along! It's the perfect introduction. Limited places."},
+    fr:{t:'Cours de konpa avec Clarence (Konpa Klub) · Zouk Love London', d:"Une initiation au konpa avec Zouk Love London. Ce cours de 45 minutes est ouvert à tous les niveaux, même aux grands débutants. C'est votre première fois ? Venez, c'est l'occasion idéale pour commencer. Places limitées."} },
 
   { id:'live', time:'15h30-16h15', start:'1530', room:'bal', cat:'Music', madrasBg:true, inAgenda:true, inGrid:false, people:[{n:'Charlz',img:'images/artists/charlz.webp'},{n:'Blodè Prens',img:'images/artists/blode-prens.webp'},{n:'Jada Mayday',img:'images/artists/jada-mayday.webp'}],
     en:{t:'Live: Charlz, Blodè Prens, Jada Mayday', d:'Live sets from Charlz, Blodè Prens and Jada Mayday.'},
@@ -115,7 +120,7 @@ window.NOULA_PROGRAMME = [
     en:{t:'Jada Mayday', d:'A live set from Jada Mayday.'},
     fr:{t:'Jada Mayday', d:'Un live de Jada Mayday.'} },
 
-  { id:'beguine', time:'16h30-17h15', start:'1630', room:'bal', cat:'Workshop', tag:'Dance', addon:'book', price:'£3', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Joyce-Lee &amp; Joëlle',img:'images/artists/joelle-joyce.webp'}],
+  { id:'beguine', onDay:true, time:'16h30-17h15', start:'1630', room:'bal', cat:'Workshop', tag:'Dance', addon:'book', price:'£3', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Joyce-Lee &amp; Joëlle',img:'images/artists/joelle-joyce.webp'}],
     en:{t:'Biguine Party with Joyce-Lee &amp; Joëlle', d:'The Biguine Party is a festive moment of sharing, discovery and fun around French Caribbean culture! Whether you already know the biguine or want to discover it, come and move to Antillean rhythms, learn, dance and have fun in a warm atmosphere, for all generations. 45 minutes. Limited places.'},
     fr:{t:'Biguine Party avec Joyce-Lee &amp; Joëlle', d:"La Biguine Party, c'est un moment festif de partage, de découverte et de convivialité autour de la culture antillaise ! Que vous connaissiez déjà la biguine ou souhaitiez la découvrir, venez bouger sur les rythmes antillais, apprendre, danser et vous amuser dans une ambiance chaleureuse, toutes générations confondues ! 45 minutes. Places limitées."} },
 
@@ -149,7 +154,7 @@ window.NOULA_PROGRAMME = [
     fr:{t:'Afterparty · DJ Djahman &amp; DJ Dymenss', d:"L'afterparty avec DJ Djahman et DJ Dymenss · zouk, konpa et sons des îles jusqu'à la fermeture."} },
 
   // ---------- Back room · La Cour ----------
-  { id:'accras', time:'12h30-13h30', start:'1230', room:'cour', cat:'Workshop', tag:'Cooking', addon:'book', price:'£3', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Valerie',img:'images/artists/valerie.webp'}],
+  { id:'accras', onDay:true, time:'12h30-13h30', start:'1230', room:'cour', cat:'Workshop', tag:'Cooking', addon:'book', price:'£3', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Valerie',img:'images/artists/valerie.webp'}],
     en:{t:'Accras workshop with Valerie', d:'Learn to make accras de morue, the classic French Caribbean cod fritters, with Valerie. Limited places.'},
     fr:{t:'Atelier Accras avec Valerie', d:"Apprenez à préparer les accras de morue, les beignets antillais par excellence, avec Valerie. Places limitées."} },
 
@@ -157,9 +162,13 @@ window.NOULA_PROGRAMME = [
     en:{t:'Volcano workshop with Shinead', d:"Build your own erupting volcano and discover the story of the islands' two great mountains, La Soufrière (Guadeloupe) and Mount Pelée (Martinique), with Shinead. Ages 5-12. Free, booking required. An adult must stay with the children."},
     fr:{t:'Atelier volcan avec Shinead', d:"Fabrique ton volcan en éruption et découvre l'histoire des deux grandes montagnes des îles, La Soufrière (Guadeloupe) et la Montagne Pelée (Martinique), avec Shinead. 5-12 ans. Gratuit, sur réservation. Un adulte doit accompagner les enfants."} },
 
-  { id:'grotto', time:'14h00-18h45', start:'1400', room:'cour', cat:'Kids', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Père Nwèl',img:'images/illustrations/pere-nwel.webp',illo:true}],
-    en:{t:"Père Nwèl's grotto", d:"Come and meet Père Nwèl in his grotto, through the afternoon."},
-    fr:{t:'La grotte du Père Nwèl', d:"Venez rencontrer le Père Nwèl dans sa grotte, tout l'après-midi."} },
+  { id:'renee', time:'16h15-16h20', start:'1615', room:'bal', cat:'Food', inAgenda:true, inGrid:false, people:[{n:'Chocolat Renée'}],
+    en:{t:'Chocolat Renée on stage', d:'The Renée team from Guadeloupe presents their traditional hot chocolate (chocolat de communion, since 1963). Taste it at their table next to the food counter, £4 a cup.'},
+    fr:{t:'Chocolat Renée sur scène', d:"L'équipe Renée, de Guadeloupe, présente son chocolat de communion (depuis 1963). À goûter à leur table, à côté du comptoir repas, 4 £ la tasse."} },
+
+  { id:'grotto', time:'15h00-18h00', start:'1500', room:'cour', cat:'Kids', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Père Nwèl',img:'images/illustrations/pere-nwel.webp',illo:true}],
+    en:{t:'La case du Père Nwèl · photos', d:'Meet our Antillean Père Nwèl in his case (back room), 15h to 18h. A souvenir photo (£3, ticket at the Noula stall) and a little sweet bag for every child.'},
+    fr:{t:'La case du Père Nwèl · photos', d:'Venez rencontrer notre Père Nwèl antillais dans sa case (salle du fond), de 15h à 18h. Une photo souvenir (3 £, ticket au stand Noula) et un petit sachet de bonbons pour chaque enfant.'} },
 
   { id:'kidoka1', time:'14h30-15h00', start:'1430', room:'cour', cat:'Kids', addon:'book', price:'free', inAgenda:true, inGrid:true, people:[{n:'Ralphy, Jerry, Stella',img:'images/illustrations/kidoka.webp'}],
     en:{t:'KIDOKA drumming · Under 5s', d:"KIDOKA, Zil'Oka's kids programme, invites little ones to discover Caribbean rhythm and percussion through play. Parents are welcome and encouraged to join in! Free, booking required."},
@@ -169,16 +178,16 @@ window.NOULA_PROGRAMME = [
     en:{t:'KIDOKA drumming · 5-12s', d:'KIDOKA presents an interactive percussion workshop exploring the rhythms and songs of the French Caribbean islands. Free, booking required.'},
     fr:{t:'Percussions KIDOKA · 5-12 ans', d:'KIDOKA présente un atelier interactif de percussion, explorant le rythme et les chants inspirés des îles de la Caraïbe française. Gratuit, sur réservation.'} },
 
-  { id:'madras', time:'16h00-17h00', start:'1600', room:'cour', cat:'Workshop', tag:'Craft', addon:'book', price:'£3', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Jade',img:'images/artists/jade.webp'}],
+  { id:'madras', onDay:true, time:'16h00-17h00', start:'1600', room:'cour', cat:'Workshop', tag:'Craft', addon:'book', price:'£3', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Jade',img:'images/artists/jade.webp'}],
     en:{t:'The Story of Madras with Jade', d:'Discover how the iconic madras fabric has carried French Caribbean heritage across generations, then make your own mini madras canvas to keep or gift. 1 hour. Limited places.'},
     fr:{t:"L'histoire du madras avec Jade", d:"Découvrez comment le tissu madras emblématique a transmis l'héritage antillais de génération en génération, puis créez votre mini toile en madras à garder ou à offrir. 1 heure. Places limitées."} },
 
   // ---------- Game zone & sorbet ----------
-  { id:'dominoes', time:'14h30-17h00', start:'1430', room:'game', cat:'Tournament', addon:'book', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Noula team',img:'images/illustrations/dominoes.webp',illo:true}],
+  { id:'dominoes', onDay:true, time:'14h30-17h00', start:'1430', room:'game', cat:'Tournament', addon:'book', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Noula team',img:'images/illustrations/dominoes.webp',illo:true}],
     en:{t:'Dominoes tournament', d:'The classic French Caribbean domino table, in a friendly tournament in the game zone. The champion is crowned Mèt Domino at the interval. Limited places.'},
     fr:{t:'Tournoi de dominos', d:"Le domino antillais, en tournoi convivial dans l'espace jeux. Le vainqueur est couronné Mèt Domino pendant l'interlude. Places limitées."} },
 
-  { id:'belote', time:'14h30-17h00', start:'1430', room:'game', cat:'Tournament', addon:'book', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Noula team',img:'images/illustrations/belote.webp',illo:true}],
+  { id:'belote', onDay:true, time:'14h30-17h00', start:'1430', room:'game', cat:'Tournament', addon:'book', madrasBg:true, inAgenda:true, inGrid:true, people:[{n:'Noula team',img:'images/illustrations/belote.webp',illo:true}],
     en:{t:'Belote tournament', d:'The belote card game in pairs, in a friendly tournament in the game zone. The winning pair is crowned Boss Bèlot at the interval. Limited places.'},
     fr:{t:'Tournoi de belote', d:"La belote en duo, en tournoi convivial dans l'espace jeux. Le duo vainqueur est couronné Boss Bèlot pendant l'interlude. Places limitées."} },
 

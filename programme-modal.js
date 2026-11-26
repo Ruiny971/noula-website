@@ -36,8 +36,8 @@
   var menuCopy = {
     heading: { en:'The menu', fr:'Le menu' },
     note: {
-      en:'Pre-order with your ticket to enjoy a lower price. On the day, dishes are served while stocks last, so ordering ahead is the surest way to get what you fancy.',
-      fr:"Précommandez avec votre billet pour profiter d'un tarif réduit. Le jour même, les plats sont servis dans la limite des stocks disponibles, alors commander à l'avance reste le plus sûr moyen d'avoir ce qui vous fait envie."
+      en:'Pay at the Noula stall on the day (card or cash), then collect at the food counter. Pre-ordered? Just give your name at the counter.',
+      fr:"Payez au stand Noula le jour même (carte ou espèces), puis récupérez au comptoir. Vous avez précommandé ? Donnez simplement votre nom au comptoir."
     },
     cta: { en:'Pre-order on Eventbrite', fr:'Précommander sur Eventbrite' },
     disclaimer: {
@@ -72,7 +72,7 @@
     }).join('');
     var head = opts.heading ? '<h3 class="nm-head" style="font-family:\'Playfair Display\',Georgia,serif;color:var(--plum-deep);font-size:1.5rem;margin:0 0 0.9rem;">' + menuCopy.heading[L] + '</h3>' : '';
     var note = '<div class="nm-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c04a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span>' + menuCopy.note[L] + '</span></div>';
-    var cta = '<p class="nm-cta"><a href="' + EB + '" target="_blank" rel="noopener">' + menuCopy.cta[L] + ' →</a></p>';
+    var cta = '';
     var disc = '<p class="nm-disc">' + menuCopy.disclaimer[L] + '</p>';
     return '<div class="nm-block">' + head + note + '<div class="nm-grid">' + cards + '</div>' + cta + disc + '</div>';
   }
