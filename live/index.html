@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#3b1f3f">
+<title>Noula Day Live</title>
+<style>
+:root{color-scheme:light;--plum:#3b1f3f;--plum2:#5a2e5f;--cream:#fbf6ee;--gold:#c8962e;--ink:#221a24;--mute:#7a6f7d;--line:#e9dfd3;--now:#fff2c9;--green:#2f7d4f;--red:#b23a3a;--orange:#d9731f}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;padding-bottom:70px}
+header{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff;padding:10px 14px 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:17px;margin:0;letter-spacing:.3px}h1 span{color:var(--gold)}
+#clock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700}
+.ctrl{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.seg button,.hb{background:transparent;border:1px solid #ffffff55;color:#fff;padding:5px 10px;border-radius:14px;font-size:13px}
+.seg button.on,.hb.on{background:var(--gold);border-color:var(--gold);color:var(--plum);font-weight:700}
+.ctrl input[type=time]{border-radius:8px;border:0;padding:4px 6px;font-size:13px}
+.ctrl label{font-size:12px;opacity:.85}
+.small{font-size:12px;color:var(--mute)}
+main{padding:12px 12px 20px;max-width:760px;margin:0 auto}
+section{display:none}section.on{display:block}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--plum2);margin:18px 0 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.ev{display:flex;gap:10px}.ev .t{min-width:88px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--plum2);font-size:13px;padding-top:1px}
+.ev .w{flex:1}.ev .what{font-weight:600}.ev .meta{font-size:12.5px;color:var(--mute);margin-top:2px}
+.ev.now{background:var(--now);border-color:#efd27a}.ev.past{opacity:.65}.ev.past .what:after{content:' · done';font-weight:400;color:var(--mute);font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#f1e8f2;color:var(--plum2);margin-right:4px}
+.left{font-size:11px;font-weight:700;color:var(--green)}
+.badge{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:9px;padding:2px 7px;margin-top:3px}
+.b30{background:#c8a12e}.b15{background:var(--orange)}.b5{background:var(--red)}
+.area h3{font-size:13px;margin:0 0 6px;color:var(--plum)}
+.pp{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px dashed var(--line);gap:8px}
+.pp:first-of-type{border-top:0}.pp b{font-weight:600}.pp .d{font-size:12.5px;color:var(--mute)}
+.btns{display:flex;gap:5px;flex-shrink:0}
+a.tel,a.wa{white-space:nowrap;text-decoration:none;color:#fff;border-radius:14px;padding:4px 9px;font-size:12.5px}
+a.tel{background:var(--plum)}a.wa{background:#1f9d55}
+input.search{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px;margin-bottom:10px}
+details.person summary{list-style:none;cursor:pointer}details.person summary::-webkit-details-marker{display:none}
+.blk{display:flex;gap:8px;font-size:13px;padding:3px 0}.blk .t{min-width:86px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.blk.now{background:var(--now);border-radius:6px;padding:3px 4px;font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line)}.chk:first-child{border-top:0}
+.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--plum)}.chk.done span{text-decoration:line-through;color:var(--mute)}
+details.if summary{font-weight:700;cursor:pointer;padding:2px 0}details.if p{margin:8px 0 2px;line-height:1.45}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);padding:8px;font:inherit}
+button.act{background:var(--plum);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600}
+.note{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;border-top:1px dashed var(--line)}.note:first-child{border-top:0}
+.note .x{color:var(--red);border:0;background:none;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6}
+nav button{flex:1;border:0;background:none;padding:9px 2px 11px;font-size:12px;color:var(--mute)}nav button b{display:block;font-size:18px}
+nav button.on{color:var(--plum);font-weight:700}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.filters button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 10px;font-size:12.5px}
+.filters button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.empty{color:var(--mute);font-size:13px}
+.banner{background:#fde8e8;border:1px solid #f3bcbc;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:14px}
+.gap{background:#fde8e8;border:1px solid #f3bcbc;color:#7a1f1f;border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:14px;font-weight:600}
+.me{background:var(--plum);color:#fff;border-radius:12px;padding:12px;margin-bottom:10px}.me .k{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.6px}.me .v{font-size:16px;font-weight:700;margin:2px 0 8px}
+#toast{position:fixed;top:70px;left:10px;right:10px;z-index:9;display:none;background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;box-shadow:0 6px 20px #0004}
+</style></head><body>
+<header><div class="top"><h1>NOULA DAY <span>LIVE</span></h1><div id="clock">--:--</div></div>
+<div class="ctrl"><div class="seg" id="daySeg"><button data-d="fri">Fri 27</button><button data-d="sat">Sat 28</button></div>
+<button class="hb" id="bell">🔔 Alerts off</button>
+<label><input type="checkbox" id="sim"> preview time</label><input type="time" id="simT" value="15:00" style="display:none"></div></header>
+<div id="toast"></div>
+<main>
+<section id="tab-now" class="on">
+<div id="meBox"></div>
+<div id="notesBanner"></div>
+<div id="gaps"></div>
+<p class="small" style="margin:0 0 4px">Only what's on now and soon. Full day: Programme tab.</p>
+<h2>Starting soon</h2><div id="soonList"></div>
+<h2>Happening now</h2><div id="nowList"></div>
+<h2>Who's where now</h2><div id="whereList"></div>
+<h2>On break now</h2><div id="breakList" class="card"></div>
+<p class="small" id="upd"></p>
+</section>
+<section id="tab-day"><div class="filters" id="areaFilters"></div><div id="dayList"></div></section>
+<section id="tab-people"><input class="search" id="q" placeholder="Search a name, a place (bar, back room…)"><div id="peopleList"></div></section>
+<section id="tab-lists"><h2>Checklist</h2><div class="card" id="checkList"></div>
+<h2>Changes of the day</h2><div class="card"><textarea id="noteIn" placeholder="e.g. Romain sick → Tednah on entry 12h-14h"></textarea><div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="small">Saved on this phone only. Shown at the top of “Now”.</span><button class="act" id="noteAdd">Add</button></div><div id="notes" style="margin-top:8px"></div></div></section>
+<section id="tab-if"><h2>If this happens…</h2><div id="ifList"></div>
+<h2>Key contacts</h2><div class="card" id="keyContacts"></div>
+<p class="small">Noula Day · Montgomery Hall, 58 Kennington Oval, SE11 5SR · Noula charity n° 1210134. Team assistant: noula.org.uk/team.html (noulateam28).</p></section>
+</main>
+<nav><button data-t="now" class="on"><b>●</b>Now</button><button data-t="day"><b>☰</b>Programme</button><button data-t="people"><b>☺</b>People</button><button data-t="lists"><b>✓</b>Lists</button><button data-t="if"><b>!</b>If…</button></nav>
+<script>
+/*__INLINE__*/
+let X=window.__DATA__||null,PEOPLE=[];
+const store={get(k,d){try{const v=localStorage.getItem('nl_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('nl_'+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s);
+const m=t=>{let[h,mi]=t.split(':').map(Number);if(h<6)h+=24;return h*60+mi};
+const fmt=n=>{n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"'}[c]));
+const phone=n=>X.phones[n]||null;
+function intl(p){let d=p.replace(/\D/g,'');if(d.startsWith('0'))d='44'+d.slice(1);else if(d.length==10&&d.startsWith('7'))d='44'+d;return d}
+function btns(p){return p?`<span class="btns"><a class="wa" href="https://wa.me/${intl(p)}" target="_blank" rel="noopener">WhatsApp</a><a class="tel" href="tel:+${intl(p)}">📞</a></span>`:''}
+const params=new URLSearchParams(location.search);const meQ=(params.get('p')||'').toLowerCase();
+let day=(()=>{const d=new Date();return (d.getMonth()==10&&d.getDate()==27)?'fri':'sat'})();
+function nowMin(){if($('#sim').checked)return m($('#simT').value);const d=new Date();return m(fmt(d.getHours()*60+d.getMinutes()))}
+function badge(mins){if(mins<=5)return `<div class="badge b5">in ${mins} min</div>`;if(mins<=15)return `<div class="badge b15">in ${mins} min</div>`;return `<div class="badge b30">in ${mins} min</div>`}
+function evHtml(e,cls,now){const [s,en,what,where,who]=e;let extra='';if(cls=='now')extra=`<div class="left">${m(en)-now} min left</div>`;if(cls=='soon')extra=badge(m(s)-now);
+return `<div class="card ev ${cls=='now'?'now':cls=='past'?'past':''}"><div class="t">${s}${en!==s?'–'+en:''}${extra}</div><div class="w"><div class="what">${esc(what)}</div><div class="meta"><span class="tag">${esc(where)}</span>${esc(who||'')}</div></div></div>`}
+function me(){if(!meQ)return null;return PEOPLE.find(p=>p.name.toLowerCase()==meQ)||PEOPLE.find(p=>p.name.toLowerCase().split(' ').some(w=>w==meQ))||PEOPLE.find(p=>p.name.toLowerCase().startsWith(meQ))}
+function renderMe(n){const p=me();if(!p){$('#meBox').innerHTML=meQ?'<div class="banner">Name not found in the link.</div>':'';return}
+const bl=p[day]||[];const cur=bl.find(b=>m(b[0])<=n&&n<m(b[1]));const nxt=bl.find(b=>m(b[0])>n);
+$('#meBox').innerHTML=`<div class="me"><div class="k">Hi ${esc(p.name.split(' ')[0])} · your day</div><div class="small" style="color:#e9d9ec;margin-bottom:8px">${esc(p.role)}</div>
+<div class="k">Now</div><div class="v">${cur?esc(cur[2])+(cur[3]?' · '+esc(cur[3]):'')+' <span style="font-weight:400;font-size:13px">until '+cur[1]+'</span>':(bl.length?'Not on shift':'Not on '+(day=='fri'?'Friday':'Saturday'))}</div>
+${nxt?`<div class="k">Next</div><div class="v">${esc(nxt[2])}${nxt[3]?' · '+esc(nxt[3]):''} <span style="font-weight:400;font-size:13px">at ${nxt[0]} (in ${m(nxt[0])-n} min)</span></div>`:''}</div>`}
+function renderNow(){const n=nowMin();const P=X.programme[day];renderMe(n);
+const now=P.filter(e=>m(e[0])<=n&&n<m(e[1]));const soon=P.filter(e=>m(e[0])>n&&m(e[0])<=n+30);
+$('#soonList').innerHTML=soon.length?soon.map(e=>evHtml(e,'soon',n)).join(''):'<div class="empty">Nothing in the next 30 minutes.</div>';
+$('#nowList').innerHTML=now.length?now.map(e=>evHtml(e,'now',n)).join(''):'<div class="empty">Nothing scheduled right now.</div>';
+const areas={},brk=[];PEOPLE.forEach(p=>{const b=(p[day]||[]).find(b=>m(b[0])<=n&&n<m(b[1]));if(!b)return;if(/^Break/.test(b[2])){brk.push(p);return}(areas[b[3]||'Venue']=areas[b[3]||'Venue']||[]).push([p,b])});
+const gaps=(X.coverage[day]||[]).filter(([a,s,e])=>m(s)<=n&&n<m(e)&&!(areas[a]&&areas[a].length));
+$('#gaps').innerHTML=gaps.map(([a])=>`<div class="gap">🚨 Nobody scheduled at ${esc(a)} right now</div>`).join('');
+const order=['Entry desk','Noula stall','Foyer','Bar','Cloakroom','Kitchen','Food counter','Back room','Main hall','Stage','Game zone','Backstage','Roaming','Venue','Phone'];
+const keys=Object.keys(areas).sort((a,b)=>(order.indexOf(a)+99)%199-(order.indexOf(b)+99)%199);
+$('#whereList').innerHTML=keys.length?keys.map(a=>`<div class="card area"><h3>${esc(a)} · ${areas[a].length}</h3>${areas[a].map(([p,b])=>`<div class="pp"><div><b>${esc(p.name)}</b><div class="d">${esc(b[2])} · until ${b[1]}</div></div>${btns(phone(p.name))}</div>`).join('')}</div>`).join(''):'<div class="empty">Nobody on shift right now.</div>';
+$('#breakList').innerHTML=brk.length?brk.map(p=>`<div class="pp"><b>${esc(p.name)}</b>${btns(phone(p.name))}</div>`).join(''):'<div class="empty">Nobody on break.</div>';
+const notes=store.get('notes',[]);$('#notesBanner').innerHTML=notes.slice(-3).reverse().map(x=>`<div class="banner">⚠️ ${esc(x.t)} <span class="small">(${x.at})</span></div>`).join('');
+$('#upd').textContent='Info updated: '+(X.updated||'');alerts(n)}
+let fired=new Set();
+function alerts(n){if(!store.get('bell',false))return;const items=[];X.programme[day].forEach(e=>items.push([e[0],e[2]]));const p=me();if(p)(p[day]||[]).forEach(b=>items.push([b[0],'You: '+b[2]+(b[3]?' · '+b[3]:'')]));
+items.forEach(([s,w])=>{const d=m(s)-n;[30,15,5].forEach(th=>{const k=day+s+w+th;if(d==th&&!fired.has(k)){fired.add(k);ping(`In ${th} min · ${s} · ${w}`)}})})}
+function ping(t){const el=$('#toast');el.textContent='⏰ '+t;el.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>el.style.display='none',12000);el.onclick=()=>el.style.display='none';
+try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+try{if('Notification' in window&&Notification.permission=='granted'){navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Noula Day',{body:t})).catch(()=>new Notification('Noula Day',{body:t})):new Notification('Noula Day',{body:t})}}catch(e){}}
+let areaF='All';
+function renderDay(){const n=nowMin();const P=X.programme[day];const areas=['All',...new Set(P.map(e=>e[3]))];
+$('#areaFilters').innerHTML=areas.map(a=>`<button class="${a==areaF?'on':''}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+$('#dayList').innerHTML=P.filter(e=>areaF=='All'||e[3]==areaF).map(e=>evHtml(e,(m(e[0])<=n&&n<m(e[1]))?'now':(m(e[1])<=n?'past':''),n)).join('')}
+function renderPeople(){const n=nowMin();const q=($('#q').value||'').toLowerCase();
+const L=PEOPLE.filter(p=>!q||(p.name+' '+p.role+' '+(p[day]||[]).map(b=>b[2]+' '+b[3]).join(' ')).toLowerCase().includes(q));
+$('#peopleList').innerHTML=L.map(p=>{const bl=p[day]||[];const cur=bl.find(b=>m(b[0])<=n&&n<m(b[1]));
+return `<details class="card person"><summary><div class="pp" style="border:0"><div><b>${esc(p.name)}</b><div class="d">${cur?('Now: '+esc(cur[2])+(cur[3]?' · '+esc(cur[3]):'')):(bl.length?'Not on shift now':'Not on '+(day=='fri'?'Friday':'Saturday'))}</div></div>${btns(phone(p.name))}</div></summary>
+<div class="small" style="margin:4px 0 6px">${esc(p.role)}</div>${bl.map(b=>`<div class="blk ${b===cur?'now':''}"><div class="t">${b[0]}–${b[1]}</div><div>${esc(b[2])}${b[3]?' · <span class="small">'+esc(b[3])+'</span>':''}</div></div>`).join('')||'<div class="empty">No shift this day.</div>'}</details>`}).join('')}
+function renderLists(){const items=X.checklists[day];const done=store.get('chk_'+day,{});
+$('#checkList').innerHTML=items.map((t,i)=>`<label class="chk ${done[i]?'done':''}"><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${esc(t)}</span></label>`).join('');
+const notes=store.get('notes',[]);$('#notes').innerHTML=notes.map((x,i)=>`<div class="note"><span>${esc(x.t)} <span class="small">${x.at}</span></span><button class="x" data-i="${i}">✕</button></div>`).reverse().join('')||'<div class="empty">No changes noted.</div>'}
+function renderIf(){$('#ifList').innerHTML=X.ifs.map(([h,b])=>`<details class="card if"><summary>${esc(h)}</summary><p>${esc(b)}</p></details>`).join('');
+const keys=[['Ruiny','Day lead, stage, money'],['Fabrice','Trustee on call, safeguarding, bar'],['Marie-Pierre','First aid, entry desk'],['Katrina','Décor, stallholders, Noula stall, Aaliyah'],['Valerie','Kitchen, food counter'],['Lina','Co-lead, karaoke, Callmeludo'],['DJ Djahman','Sound, projector'],['Tricia','Trustee (part of the day)']];
+$('#keyContacts').innerHTML=keys.map(([n,r])=>`<div class="pp"><div><b>${n}</b><div class="d">${r}</div></div>${btns(phone(n))}</div>`).join('')+`<div class="pp"><div><b>London Ice</b><div class="d">Ice deliveries</div></div><span class="btns"><a class="tel" href="tel:+442077200011">📞</a></span></div>`}
+function bellUI(){const on=store.get('bell',false);$('#bell').classList.toggle('on',on);$('#bell').textContent=on?'🔔 Alerts on':'🔔 Alerts off'}
+function renderAll(){if(!X)return;document.querySelectorAll('#daySeg button').forEach(b=>b.classList.toggle('on',b.dataset.d==day));renderNow();renderDay();renderPeople();renderLists();renderIf();bellUI();
+$('#clock').textContent=fmt(nowMin())+($('#sim').checked?' ◷':'')}
+function setData(d){X=d;PEOPLE=d.people;renderAll()}
+const SRC=['https://dl.dropboxusercontent.com/scl/fi/7kfxls1mztilvgle1erss/Noula-Day-LIVE-data.json?rlkey=m7yyal7lafe69jihpm5jebj68&dl=1','data.json'];
+async function load(){for(const u of SRC){try{const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&d.programme){setData(d);return}}}catch(e){}}if(window.__DATA__&&!X)setData(window.__DATA__)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='tab-'+b.dataset.t));window.scrollTo(0,0)});
+$('#daySeg').onclick=e=>{if(e.target.dataset.d){day=e.target.dataset.d;areaF='All';renderAll()}};
+$('#sim').onchange=()=>{if($('#sim').checked){const d=new Date();$('#simT').value=fmt(d.getHours()*60+d.getMinutes())}$('#simT').style.display=$('#sim').checked?'':'none';renderAll()};$('#simT').oninput=renderAll;
+$('#bell').onclick=async()=>{const on=!store.get('bell',false);store.set('bell',on);if(on){try{if('Notification' in window&&Notification.permission=='default')await Notification.requestPermission()}catch(e){}ping('Alerts on: you\'ll get a reminder 30, 15 and 5 min before each item (keep this page open).')}bellUI()};
+$('#areaFilters').onclick=e=>{if(e.target.dataset.a){areaF=e.target.dataset.a;renderDay()}};
+$('#q').oninput=renderPeople;
+$('#checkList').onchange=e=>{const i=e.target.dataset.i;const d=store.get('chk_'+day,{});d[i]=e.target.checked;store.set('chk_'+day,d);renderLists()};
+$('#noteAdd').onclick=()=>{const t=$('#noteIn').value.trim();if(!t)return;const a=store.get('notes',[]);const d=new Date();a.push({t,at:['Fri','Sat'][d.getDay()==5?0:1]+' '+fmt(d.getHours()*60+d.getMinutes())});store.set('notes',a);$('#noteIn').value='';renderLists();renderNow()};
+$('#notes').onclick=e=>{if(e.target.dataset.i!==undefined){const a=store.get('notes',[]);a.splice(+e.target.dataset.i,1);store.set('notes',a);renderLists();renderNow()}};
+if(window.__DATA__)setData(window.__DATA__);load();
+setInterval(()=>{if(X&&!$('#sim').checked){renderNow();$('#clock').textContent=fmt(nowMin())}},20000);
+setInterval(load,5*60000);
+if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
