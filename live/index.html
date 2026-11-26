@@ -77,7 +77,7 @@ nav button.on{color:var(--plum);font-weight:700}
 <h2>Changes of the day</h2><div class="card"><textarea id="noteIn" placeholder="e.g. Romain sick → Tednah on entry 12h-14h"></textarea><div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="small">Saved on this phone only. Shown at the top of “Now”.</span><button class="act" id="noteAdd">Add</button></div><div id="notes" style="margin-top:8px"></div></div></section>
 <section id="tab-if"><h2>If this happens…</h2><div id="ifList"></div>
 <h2>Key contacts</h2><div class="card" id="keyContacts"></div>
-<p class="small">Noula Day · Montgomery Hall, 58 Kennington Oval, SE11 5SR · Noula charity n° 1210134. Team assistant: noula.org.uk/team.html (noulateam28).</p></section>
+<p class="small">Noula Day · Montgomery Hall, 58 Kennington Oval, SE11 5SR · Noula charity n° 1210134. Team assistant: noula.org.uk/team.html (password in the team sheets).</p></section>
 </main>
 <nav><button data-t="now" class="on"><b>●</b>Now</button><button data-t="day"><b>☰</b>Programme</button><button data-t="people"><b>☺</b>People</button><button data-t="lists"><b>✓</b>Lists</button><button data-t="if"><b>!</b>If…</button></nav>
 <script>
@@ -87,7 +87,7 @@ const store={get(k,d){try{const v=localStorage.getItem('nl_'+k);return v?JSON.pa
 const $=s=>document.querySelector(s);
 const m=t=>{let[h,mi]=t.split(':').map(Number);if(h<6)h+=24;return h*60+mi};
 const fmt=n=>{n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const phone=n=>X.phones[n]||null;
 function intl(p){let d=p.replace(/\D/g,'');if(d.startsWith('0'))d='44'+d.slice(1);else if(d.length==10&&d.startsWith('7'))d='44'+d;return d}
 function btns(p){return p?`<span class="btns"><a class="wa" href="https://wa.me/${intl(p)}" target="_blank" rel="noopener">WhatsApp</a><a class="tel" href="tel:+${intl(p)}">📞</a></span>`:''}
