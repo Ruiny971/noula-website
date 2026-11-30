@@ -125,7 +125,9 @@
     if (window.noulaTrack) window.noulaTrack('programme_card_click', { card_id: d.id, card_name: (d[L] && d[L].t) || d.id });
     var roomChip = d.room ? '<span class="pm-room ' + (window.NOULA_SHOW_ROOMS === false ? 'tbc' : d.room) + '">' + (window.noulaRoomLabel ? window.noulaRoomLabel(d.room, L) : roomLabel[d.room]) + '</span>' : '';
     var addon = '';
-    if (d.addon === 'book' && window.noulaBookHTML) {
+    if (window.NOULA_EVENT_OVER) {
+      addon = '';
+    } else if (d.addon === 'book' && window.noulaBookHTML) {
       addon = window.noulaBookHTML(d, L);
     } else if (d.addon === 'preorder' || d.addon === 'book') {
       addon = '<p style="margin:0 0 0.75rem;"><a href="' + EB + '" target="_blank" rel="noopener" style="display:inline-block;background:var(--coral);color:#fff;padding:0.4rem 0.9rem;border-radius:999px;font-weight:600;font-size:0.85rem;text-decoration:none;">' + ctaLabel[d.addon][L] + ' →</a></p>';

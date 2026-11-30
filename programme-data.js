@@ -25,6 +25,8 @@ window.NOULA_SHOW_ROOMS = true;
 /* SOFT LAUNCH: add-on booking (workshops, kids, tournaments, food pre-orders) not open yet.
  * Entry tickets ARE on sale. Set true when add-ons go live on Eventbrite. */
 window.NOULA_ADDONS_OPEN = true;
+/* Noula Day 2026 is over: hide all booking / pre-order buttons. */
+window.NOULA_EVENT_OVER = true;
 window.NOULA_ROOMS = {
   bal:  { en:'Main hall',            fr:'Grande salle' },
   cour: { en:'La Cour · back room',  fr:'La Cour · arrière-salle' },
@@ -36,6 +38,7 @@ window.noulaRoomLabel = function(room, L){
 };
 /* Book button (+ "Limited places" under it) for addon:'book' entries. price: '£3' | 'free' | undefined */
 window.noulaBookHTML = function(d, L){
+  if (window.NOULA_EVENT_OVER) return '';
   var fr = L === 'fr';
   var price = d.price === 'free' ? (fr ? 'gratuit' : 'free') : d.price ? (fr ? d.price.replace('£', '') + ' £' : d.price) : '';
   var label = (fr ? 'Réserver' : 'Book') + (price ? ' · ' + price : '');
