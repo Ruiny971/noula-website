@@ -129,11 +129,55 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Event","name":"Noula Day 2026 · French Créole Fair + Chanté Nwèl Afterparty","startDate":"2026-11-28T12:00:00+00:00","endDate":"2026-11-28T22:30:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","image":["https://noula.org.uk/images/NOULA-Day-2026-banner.webp"],"description":"A full day of French Caribbean culture in South London flowing into a warm Chanté Nwèl afterparty, at Montgomery Hall, Kennington.","location":{"@type":"Place","name":"Montgomery Hall","address":{"@type":"PostalAddress","streetAddress":"58 Kennington Oval","addressLocality":"London","postalCode":"SE11 5SR","addressCountry":"GB"}},"performer":[{"@type":"Person","name":"Callmeludo","sameAs":"https://www.instagram.com/callmeludo"}],"organizer":{"@type":"Organization","name":"Noula","url":"https://noula.org.uk"},"offers":{"@type":"Offer","url":"https://nouladay2026.eventbrite.co.uk/?aff=NoulaWebsite","availability":"https://schema.org/SoldOut"}}
 </script>
+<style>
+  .thanks-banner { background: linear-gradient(90deg, #2D7961 0%, #E8724F 100%); color: #FFFFFF; padding: 1.1rem 1rem 1rem; text-align: center; }
+  .thanks-banner .tb-title, .thanks-banner .tb-note { color: #FFFFFF; }
+  .thanks-banner .tb-title { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin: 0 0 0.75rem; }
+  .thanks-banner .tb-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+  .thanks-banner .tb-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 2px solid #FFFFFF; color: #FFFFFF; white-space: nowrap; justify-content: center; text-align: center; }
+  .thanks-banner .tb-btn:hover { background: rgba(255,255,255,0.15); color: #FFFFFF; }
+  .thanks-banner .tb-btn.primary { background: #FAF6F1; color: #3F2743; border-color: #FAF6F1; }
+  .thanks-banner .tb-btn.primary:hover { background: #FFFFFF; color: #3F2743; }
+  .thanks-banner .tb-note { font-size: 0.85rem; line-height: 1.4; margin: 0.7rem auto 0; max-width: 46em; }
+  @media (max-width: 560px) { .thanks-banner .tb-title { font-size: 0.98rem; } .thanks-banner .tb-btn { font-size: 0.9rem; padding: 0.5rem 1rem; } .thanks-banner .tb-note { font-size: 0.8rem; } }
+  @media (max-width: 400px) { .thanks-banner .tb-btn { white-space: normal; } }
+</style>
+<style>
+  .nd26-gallery { padding: 3rem 1.5rem 3.25rem; background: linear-gradient(135deg, #2D1F3D 0%, #4B2E4E 100%); color: #FAF6F1; }
+  .nd26-inner { max-width: 1080px; margin: 0 auto; }
+  .nd26-gallery h2 { font-family: 'Playfair Display', Georgia, serif; text-align: center; color: #FAF6F1; font-size: 2rem; margin: 0 0 1.6rem; }
+  .nd26-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); grid-auto-rows: 200px; gap: 0.7rem; }
+  .nd26-grid figure { margin: 0; overflow: hidden; border-radius: 8px; background: #1a1930; cursor: zoom-in; }
+  .nd26-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .nd26-grid figure:hover img { transform: scale(1.05); }
+  .nd26-big { grid-column: span 6; grid-row: span 2; }
+  .nd26-land { grid-column: span 3; }
+  .nd26-port { grid-column: span 4; grid-row: span 2; }
+  .nd26-credit { text-align: center; font-size: 0.9rem; font-style: italic; color: rgba(250,246,241,0.82); margin: 1.1rem 0 0.4rem; }
+  .nd26-more { text-align: center; margin: 0; font-size: 1rem; font-weight: 600; }
+  .nd26-more a { color: #E8C078; }
+  .nd26-more a:hover { color: #F4E3C3; }
+  #nd26Lightbox { position: fixed; inset: 0; background: rgba(15,7,18,0.92); display: none; align-items: center; justify-content: center; z-index: 3000; padding: 2rem; cursor: zoom-out; }
+  #nd26Lightbox img { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  #nd26Lightbox button { position: absolute; top: 1rem; right: 1.25rem; font-size: 2.4rem; line-height: 1; color: #FAF6F1; background: none; border: none; cursor: pointer; }
+  @media (max-width: 768px) {
+    .nd26-grid { grid-template-columns: repeat(6, minmax(0,1fr)); grid-auto-rows: 120px; gap: 0.5rem; }
+    .nd26-big { grid-column: span 6; grid-row: span 2; }
+    .nd26-land { grid-column: span 3; }
+    .nd26-port { grid-column: span 2; grid-row: span 2; }
+    .nd26-gallery h2 { font-size: 1.6rem; }
+  }
+</style>
 </head>
 <body>
-  <div class="event-strip">
-        <span class="lang-en"><span class="es-long">Thank you for an unforgettable Noula Day 2026! 🧡 Sold out.</span><span class="es-short">Thank you! 🧡</span></span><span class="lang-fr"><span class="es-long">Merci pour un Noula Day 2026 inoubliable ! 🧡 Complet.</span><span class="es-short">Merci ! 🧡</span></span><a href="https://www.dropbox.com/request/3ziu1linobsh6fiki1kb" target="_blank" rel="noopener"><span class="lang-en">Share your photos →</span><span class="lang-fr">Partagez vos photos →</span></a>
-    </div>
+  <div class="thanks-banner" role="region" aria-label="Noula Day 2026 thank you">
+  <p class="tb-title"><span class="lang-en">Thank you for an unforgettable Noula Day 2026! 🧡 Sold out.</span><span class="lang-fr">Merci pour un Noula Day 2026 inoubliable ! 🧡 Complet.</span></p>
+  <div class="tb-btns">
+    <a class="tb-btn primary" href="https://airtable.com/appkxvLJb4SA6pEt3/shrjPF641yYps1W6N" target="_blank" rel="noopener"><span class="lang-en">2-min survey · win a free ticket 🎁</span><span class="lang-fr">Questionnaire 2 min · gagnez une place 🎁</span></a>
+    <a class="tb-btn" href="https://www.dropbox.com/request/3ziu1linobsh6fiki1kb" target="_blank" rel="noopener"><span class="lang-en">Send us your photos</span><span class="lang-fr">Envoyez vos photos</span></a>
+  </div>
+  <p class="tb-note"><span class="lang-en">Fill in the survey before 14 December to enter the draw for a free ticket to our next Noula event.</span><span class="lang-fr">Remplissez le questionnaire avant le 14 décembre pour participer au tirage d'une place pour notre prochain événement Noula.</span></p>
+</div>
     <div style="background:#2D7961; color:#FAF6F1; text-align:center; padding:0.7rem 1rem; font-weight:600; font-size:0.98rem; line-height:1.4;"><span class="lang-en">This event took place on 28 Nov 2026. Thank you! 🧡</span><span class="lang-fr">Cet événement a eu lieu le 28 nov. 2026. Merci ! 🧡</span></div>
   <nav class="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-container">
@@ -172,7 +216,34 @@
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- NOULA DAY 2026 GALLERY -->
+<section class="nd26-gallery" id="photos" aria-label="Noula Day 2026 photos">
+  <div class="nd26-inner">
+    <h2><span class="lang-en">Noula Day 2026 in pictures</span><span class="lang-fr">Noula Day 2026 en images</span></h2>
+    <div class="nd26-grid">
+      <figure class="nd26-big" data-full="images/gallery/nd26-01-crowd.webp"><img width="1600" height="900" decoding="async" loading="lazy" src="images/gallery/nd26-01-crowd.webp" alt="The full hall at Noula Day 2026: families, children and friends cheering together" data-alt-en="The full hall at Noula Day 2026: families, children and friends cheering together" data-alt-fr="La salle comble au Noula Day 2026 : familles, enfants et amis en fête"></figure>
+      <figure class="nd26-land" data-full="images/gallery/nd26-02-carnival-crowd.webp"><img width="800" height="450" decoding="async" loading="lazy" src="images/gallery/nd26-02-carnival-crowd.webp" alt="Carnival dancers in madras costumes performing in front of the crowd, children watching from the front row" data-alt-en="Carnival dancers in madras costumes performing in front of the crowd, children watching from the front row" data-alt-fr="Danseuses et danseurs de carnaval en costumes madras devant le public, les enfants au premier rang"></figure>
+      <figure class="nd26-land" data-full="images/gallery/nd26-03-carnival-dancers.webp"><img width="800" height="450" decoding="async" loading="lazy" src="images/gallery/nd26-03-carnival-dancers.webp" alt="Three carnival dancers in feathered and madras costumes laughing together" data-alt-en="Three carnival dancers in feathered and madras costumes laughing together" data-alt-fr="Trois danseurs de carnaval en costumes à plumes et madras, tout sourire"></figure>
+      <figure class="nd26-land" data-full="images/gallery/nd26-04-drummers.webp"><img width="800" height="494" decoding="async" loading="lazy" src="images/gallery/nd26-04-drummers.webp" alt="Two drummers in white shirts and madras scarves playing the ka drum" data-alt-en="Two drummers in white shirts and madras scarves playing the ka drum" data-alt-fr="Deux tambouyés en chemise blanche et foulard madras au tambour ka"></figure>
+      <figure class="nd26-land" data-full="images/gallery/nd26-05-band.webp"><img width="800" height="460" decoding="async" loading="lazy" src="images/gallery/nd26-05-band.webp" alt="Singers and drummers dressed in white and madras performing in the hall" data-alt-en="Singers and drummers dressed in white and madras performing in the hall" data-alt-fr="Chanteurs et tambouyés en blanc et madras en pleine prestation dans la salle"></figure>
+      <figure class="nd26-port" data-full="images/gallery/nd26-06-madras-dancer.webp"><img width="800" height="1423" decoding="async" loading="lazy" src="images/gallery/nd26-06-madras-dancer.webp" alt="A dancer in a madras costume and headdress dancing in the hall" data-alt-en="A dancer in a madras costume and headdress dancing in the hall" data-alt-fr="Une danseuse en costume et coiffe madras dans la salle" style="object-position:50% 25%;"></figure>
+      <figure class="nd26-port" data-full="images/gallery/nd26-07-dancer-hall.webp"><img width="800" height="1260" decoding="async" loading="lazy" src="images/gallery/nd26-07-dancer-hall.webp" alt="A carnival dancer in red and feathers, with families in madras watching" data-alt-en="A carnival dancer in red and feathers, with families in madras watching" data-alt-fr="Une danseuse de carnaval en rouge et plumes, devant des familles en madras" style="object-position:50% 25%;"></figure>
+      <figure class="nd26-port" data-full="images/gallery/nd26-08-stage-flag.webp"><img width="800" height="1422" decoding="async" loading="lazy" src="images/gallery/nd26-08-stage-flag.webp" alt="A carnival dancer on stage under the UKM flag, a singer behind her" data-alt-en="A carnival dancer on stage under the UKM flag, a singer behind her" data-alt-fr="Une danseuse de carnaval sur scène sous le drapeau UKM, un chanteur derrière elle" style="object-position:50% 25%;"></figure>
+    </div>
+    <p class="nd26-credit"><span class="lang-en">Photos: Syd Smith</span><span class="lang-fr">Photos : Syd Smith</span></p>
+    <p class="nd26-more"><a href="https://www.dropbox.com/request/3ziu1linobsh6fiki1kb" target="_blank" rel="noopener"><span class="lang-en">Were you there? Send us yours</span><span class="lang-fr">Vous y étiez ? Envoyez les vôtres</span> →</a></p>
+  </div>
+</section>
+<div id="nd26Lightbox" role="dialog" aria-label="Photo"><button type="button" aria-label="Close">&times;</button><img alt=""></div>
+<script>(function(){var box=document.getElementById('nd26Lightbox');if(!box)return;var full=box.querySelector('img');
+function lang(){return document.documentElement.lang==='fr'?'fr':'en';}
+function alts(){document.querySelectorAll('.nd26-grid img').forEach(function(i){i.alt=i.getAttribute('data-alt-'+lang());});}
+document.querySelectorAll('.nd26-grid figure').forEach(function(f){f.addEventListener('click',function(){var i=f.querySelector('img');full.src=f.getAttribute('data-full');full.alt=i.alt;box.style.display='flex';});});
+function close(){box.style.display='none';full.removeAttribute('src');}
+box.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){setTimeout(alts,0);});});
+document.addEventListener('DOMContentLoaded',function(){setTimeout(alts,0);});alts();})();</script>
+<!-- HERO -->
   <section class="nd-hero">
     <div class="nd-hero-inner">
       <div class="nd-lineup-show" id="ndShow" aria-label="Meet the line-up">
@@ -186,7 +257,7 @@
         <p class="nd-sub"><span class="lang-en">French Créole Fair + Chanté Nwèl Afterparty</span><span class="lang-fr">Kermesse Créole + Afterparty Chanté Nwèl</span></p>
         <a href="#headliner" style="display:flex; align-items:center; gap:0.9rem; margin:-0.4rem 0 1.5rem; padding:0.7rem 1.1rem 0.7rem 0.75rem; border-radius:14px; background:rgba(232,192,120,0.12); border:1px solid rgba(232,192,120,0.45); text-decoration:none; color:#FAF6F1; max-width:100%; box-sizing:border-box;"><img src="images/artists/callmeludo.webp" alt="" style="width:52px; height:52px; border-radius:50%; object-fit:cover; object-position:50% 18%; flex-shrink:0; box-shadow:0 0 0 2px #E8C078;"><span style="display:flex; flex-direction:column; gap:0.15rem; min-width:0;"><span style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#E8C078; white-space:nowrap;"><span class="lang-en">Headlining</span><span class="lang-fr">En tête d'affiche</span></span><span style="font-family:'Playfair Display',Georgia,serif; font-size:1.7rem; line-height:1.05; font-weight:700; white-space:nowrap;">Callmeludo</span><span style="font-size:0.9rem; font-weight:600; color:rgba(250,246,241,0.82); white-space:nowrap;"><span class="lang-en">Live stand-up · 20h00</span><span class="lang-fr">Stand-up sur scène · 20h00</span></span></span></a>
         <div class="nd-facts2">
-          <div class="row"><small><span class="lang-en">When</span><span class="lang-fr">Quand</span></small><strong>Sat 28 Nov 2026 · 12h → 22h30</strong></div>
+          <div class="row"><small><span class="lang-en">When</span><span class="lang-fr">Quand</span></small><strong><span class="lang-en">Sat 28 Nov 2026 · Sold out · thank you!</span><span class="lang-fr">Sam. 28 nov. 2026 · Complet · merci !</span></strong></div>
           <div class="row"><small><span class="lang-en">Where</span><span class="lang-fr">Où</span></small><strong>Montgomery Hall, Kennington SE11</strong></div>
           <div class="row"><small><span class="lang-en">Who</span><span class="lang-fr">Pour qui</span></small><strong><span class="lang-en">Everyone · family-friendly</span><span class="lang-fr">Pour tous · en famille</span></strong></div>
         </div>

@@ -235,6 +235,31 @@
         }
     </style>
     <script src="analytics.js"></script>
+<style>
+  .thanks-banner { background: linear-gradient(90deg, #2D7961 0%, #E8724F 100%); color: #FFFFFF; padding: 1.1rem 1rem 1rem; text-align: center; }
+  .thanks-banner .tb-title, .thanks-banner .tb-note { color: #FFFFFF; }
+  .thanks-banner .tb-title { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin: 0 0 0.75rem; }
+  .thanks-banner .tb-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+  .thanks-banner .tb-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 2px solid #FFFFFF; color: #FFFFFF; white-space: nowrap; justify-content: center; text-align: center; }
+  .thanks-banner .tb-btn:hover { background: rgba(255,255,255,0.15); color: #FFFFFF; }
+  .thanks-banner .tb-btn.primary { background: #FAF6F1; color: #3F2743; border-color: #FAF6F1; }
+  .thanks-banner .tb-btn.primary:hover { background: #FFFFFF; color: #3F2743; }
+  .thanks-banner .tb-note { font-size: 0.85rem; line-height: 1.4; margin: 0.7rem auto 0; max-width: 46em; }
+  @media (max-width: 560px) { .thanks-banner .tb-title { font-size: 0.98rem; } .thanks-banner .tb-btn { font-size: 0.9rem; padding: 0.5rem 1rem; } .thanks-banner .tb-note { font-size: 0.8rem; } }
+  @media (max-width: 400px) { .thanks-banner .tb-btn { white-space: normal; } }
+</style>
+<style>
+  .nd26-home { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: 1.5rem; align-items: center; margin: 0 0 3rem; }
+  .nd26-home-photo { display: block; border-radius: 8px; overflow: hidden; background: #1a1930; aspect-ratio: 16 / 9; }
+  .nd26-home-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .nd26-home-photo:hover img { transform: scale(1.04); }
+  .nd26-home-txt { color: #FAF6F1; }
+  .nd26-home-txt h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; margin: 0 0 0.4rem; color: #FAF6F1; }
+  .nd26-home-txt p { margin: 0 0 1.1rem; color: rgba(250,246,241,0.85); }
+  .nd26-home-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.6rem 1.3rem; border-radius: 999px; background: #E8C078; color: #2A1A2C; font-weight: 700; text-decoration: none; }
+  .nd26-home-link:hover { background: #F0CD8E; color: #2A1A2C; }
+  @media (max-width: 768px) { .nd26-home { grid-template-columns: 1fr; gap: 1rem; text-align: center; margin-bottom: 2.25rem; } .nd26-home-txt h3 { font-size: 1.6rem; } }
+</style>
 </head>
 <body>
     <template id="__bundler_thumbnail">
@@ -250,9 +275,14 @@
         </svg>
     </template>
     <!-- Top strip -->
-    <div class="event-strip">
-        <span class="lang-en"><span class="es-long">Thank you for an unforgettable Noula Day 2026! 🧡 Sold out.</span><span class="es-short">Thank you! 🧡</span></span><span class="lang-fr"><span class="es-long">Merci pour un Noula Day 2026 inoubliable ! 🧡 Complet.</span><span class="es-short">Merci ! 🧡</span></span><a href="https://www.dropbox.com/request/3ziu1linobsh6fiki1kb" target="_blank" rel="noopener"><span class="lang-en">Share your photos →</span><span class="lang-fr">Partagez vos photos →</span></a>
-    </div>
+    <div class="thanks-banner" role="region" aria-label="Noula Day 2026 thank you">
+  <p class="tb-title"><span class="lang-en">Thank you for an unforgettable Noula Day 2026! 🧡 Sold out.</span><span class="lang-fr">Merci pour un Noula Day 2026 inoubliable ! 🧡 Complet.</span></p>
+  <div class="tb-btns">
+    <a class="tb-btn primary" href="https://airtable.com/appkxvLJb4SA6pEt3/shrjPF641yYps1W6N" target="_blank" rel="noopener"><span class="lang-en">2-min survey · win a free ticket 🎁</span><span class="lang-fr">Questionnaire 2 min · gagnez une place 🎁</span></a>
+    <a class="tb-btn" href="https://www.dropbox.com/request/3ziu1linobsh6fiki1kb" target="_blank" rel="noopener"><span class="lang-en">Send us your photos</span><span class="lang-fr">Envoyez vos photos</span></a>
+  </div>
+  <p class="tb-note"><span class="lang-en">Fill in the survey before 14 December to enter the draw for a free ticket to our next Noula event.</span><span class="lang-fr">Remplissez le questionnaire avant le 14 décembre pour participer au tirage d'une place pour notre prochain événement Noula.</span></p>
+</div>
 
     <!-- Navigation Bar -->
     <nav class="navbar" role="navigation" aria-label="Main navigation">
@@ -626,10 +656,18 @@
     <hr class="section-divider">
 
     <!-- Past events (moved from top of page) -->
-    <section class="montage-section" aria-label="Photos from Chanté Nwèl 2025">
+    <section class="montage-section" aria-label="Photos from Noula Day 2026 and Chanté Nwèl 2025">
         <div class="montage-inner">
             <p style="text-align:center; letter-spacing:0.22em; text-transform:uppercase; font-size:0.82rem; color:#E8C078; font-weight:600; margin:0 0 0.4rem;"><span class="lang-en">Past events</span><span class="lang-fr">Événements passés</span></p>
-            <h2 style="font-family:'Playfair Display',Georgia,serif; text-align:center; color:#FAF6F1; font-size:2rem; margin:0 0 1.75rem;">Chanté Nwèl 2025</h2>
+            <div class="nd26-home">
+        <a class="nd26-home-photo" href="noula-day.html#photos"><img width="1600" height="900" decoding="async" loading="lazy" src="images/gallery/nd26-01-crowd.webp" alt="The full hall at Noula Day 2026: families, children and friends cheering together" data-alt-en="The full hall at Noula Day 2026: families, children and friends cheering together" data-alt-fr="La salle comble au Noula Day 2026 : familles, enfants et amis en fête"></a>
+        <div class="nd26-home-txt">
+          <h3>Noula Day 2026</h3>
+          <p><span class="lang-en">Sat 28 Nov 2026 · Montgomery Hall, Kennington</span><span class="lang-fr">Sam. 28 nov. 2026 · Montgomery Hall, Kennington</span></p>
+          <a class="nd26-home-link" href="noula-day.html#photos"><span class="lang-en">See Noula Day 2026 photos</span><span class="lang-fr">Voir les photos du Noula Day 2026</span> →</a>
+        </div>
+      </div>
+      <h2 style="font-family:'Playfair Display',Georgia,serif; text-align:center; color:#FAF6F1; font-size:2rem; margin:0 0 1.75rem;">Chanté Nwèl 2025</h2>
             <div class="montage-grid">
                 <figure class="montage-big" data-full="images/gallery/cn25-crowd.webp"><img width="1000" height="596" decoding="async" src="images/gallery/cn25-crowd.webp" alt="A full community hall singing together at Chanté Nwèl 2025" loading="lazy"></figure>
                 <figure data-full="images/gallery/cn25-host.webp"><img width="800" height="1000" decoding="async" src="images/gallery/cn25-host.webp" alt="A host in a madras-trimmed shirt with guests" loading="lazy" style="object-position:50% 30%;"></figure>

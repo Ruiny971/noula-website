@@ -57,6 +57,12 @@
     .btn .sub { font-size: 16px; }
     footer { font-size: 15px; }
   }
+  .prize { display: flex; align-items: center; gap: 14px; margin: -2px 0 6px; padding: 12px 14px; border-radius: 14px; background: rgba(250,246,241,0.06); border: 1px dashed rgba(232,192,120,0.55); }
+  .prize p { font-size: 14px; line-height: 1.45; color: #F4E3C3; text-wrap: pretty; }
+  .prize p strong { color: #FAF6F1; }
+  .prize .qr { display: none; flex-shrink: 0; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #F4E3C3; text-align: center; }
+  .prize .qr img { width: 112px; height: 112px; border-radius: 8px; background: #FFFFFF; display: block; }
+  @media (min-width: 700px) { .prize { padding: 14px 18px; gap: 18px; } .prize p { font-size: 16px; } .prize .qr { display: flex; } }
 </style>
 <script src="analytics.js"></script>
 </head>
@@ -82,6 +88,10 @@
       <span class="txt"><span class="label"><span class="lang-en">Tell us about your day · 2 minutes</span><span class="lang-fr">Votre avis · 2 minutes</span></span><span class="sub"><span class="lang-en">Helps us keep the kids' activities free</span><span class="lang-fr">Ça nous aide à garder les activités enfants gratuites</span></span></span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
+    <div class="prize">
+      <p><strong><span class="lang-en">🎁 Win a free ticket</span><span class="lang-fr">🎁 Gagnez une place</span></strong><br><span class="lang-en">Fill in the survey before 14 December to enter the draw for a free ticket to our next Noula event.</span><span class="lang-fr">Remplissez le questionnaire avant le 14 décembre pour participer au tirage d'une place pour notre prochain événement Noula.</span></p>
+      <div class="qr"><img src="images/qr-survey.png" width="480" height="480" alt="QR code to the Noula Day 2026 survey" loading="lazy"><span><span class="lang-en">On a laptop? Scan with your phone</span><span class="lang-fr">Sur ordinateur ? Scannez avec votre téléphone</span></span></div>
+    </div>
     <a class="btn" href="https://www.dropbox.com/request/3ziu1linobsh6fiki1kb" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
       <span class="txt"><span class="label"><span class="lang-en">Share your photos</span><span class="lang-fr">Partagez vos photos</span></span></span>

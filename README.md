@@ -1,22 +1,23 @@
-# Noula website · post-event update (30 Nov 2026)
+# Noula website · after Noula Day: photos + survey push · 2026-12-04
 
-Built from a fresh copy of main (30 Nov 2026). No new or replaced images. team.html and the team-ask functions are not included or touched.
+Built from fresh `main` (2026-12-04). No long dashes. EN/FR spans preserved.
 
-Noula Day 2026 has happened (sold out). Eventbrite booking links are retired site-wide.
+## Changed files
+- index.html · top strip replaced by bigger thank-you banner (survey · win a free ticket + Send us your photos + 14 December prize line); Noula Day 2026 crowd photo + "See Noula Day 2026 photos" link (→ noula-day.html#photos) above the Chanté Nwèl 2025 montage
+- noula-day.html · same banner; new "Noula Day 2026 in pictures" gallery (#photos, 8 photos, click to enlarge, credit "Photos: Syd Smith", "Send us yours" Dropbox link); hero date line "Sat 28 Nov 2026 · Sold out · thank you!"
+- day.html · prize line under the survey button + survey QR (shown on laptop/desktop widths)
 
-## Files
-- index.html · thank-you top banner; countdown + Book button removed; "28 Nov 2026 · Sold out" label, thank-you text, 3 buttons (feedback survey, Dropbox photos, #newsletter); line-up heading "The Noula Day 2026 line-up", "See what's on" removed; 2026 Programme card: grey "Sold out · thank you!" tag, past-tense text; og:description updated; nav "Photos & feedback"
-- events.html · thank-you banner; Noula Day 2026 moved from Upcoming to Past events with "Sold out · thank you!" tag; Eventbrite widget script removed; Upcoming shows "New events coming soon"; JSON-LD availability SoldOut; nav renamed
-- noula-day.html · thank-you banner + "This event took place on 28 Nov 2026" banner; countdown, both Book tickets buttons, tickets/QR section and QR script removed; JSON-LD availability SoldOut; nav renamed
-- programme-of-the-day.html · thank-you banner + "took place" banner; booking badges hidden (NOULA_EVENT_OVER); nav renamed
-- deroule.html · thank-you banner + "took place" banner; "Book your workshops" block removed; nav renamed
-- day.html · "Tell us about your day" + new "Share your photos" (Dropbox) as first 2 buttons; "Agenda of the day" and "Food & drinks menu" removed
-- programme-data.js · new flag window.NOULA_EVENT_OVER = true; noulaBookHTML returns nothing when set
-- programme-modal.js · booking / pre-order buttons in the detail pop-up hidden when NOULA_EVENT_OVER is set
-- about.html, contact.html, directory.html, get-involved.html, partners.html, privacy.html, sponsor.html, volunteer.html · thank-you top banner (date-based variants and their script removed); nav "On the day" renamed "Photos & feedback" / "Photos & avis"
+## Images
+- images/gallery/nd26-01-crowd.webp · new (1600 px)
+- images/gallery/nd26-02-carnival-crowd.webp · new
+- images/gallery/nd26-03-carnival-dancers.webp · new
+- images/gallery/nd26-04-drummers.webp · new
+- images/gallery/nd26-05-band.webp · new
+- images/gallery/nd26-06-madras-dancer.webp · new
+- images/gallery/nd26-07-dancer-hall.webp · new
+- images/gallery/nd26-08-stage-flag.webp · new
+- images/qr-survey.png · new (QR to the Airtable survey)
 
-## Links used
-- Photos: https://www.dropbox.com/request/3ziu1linobsh6fiki1kb
-- Feedback: https://airtable.com/appkxvLJb4SA6pEt3/shrjPF641yYps1W6N
-
-Netlify functions, Airtable field names and the Mailchimp form are unchanged.
+## Not touched
+team.html, netlify/functions/*, Eventbrite/Mailchimp/Airtable embeds, all other pages.
+Banner on other pages is unchanged (brief asked for home + /noula-day only).
